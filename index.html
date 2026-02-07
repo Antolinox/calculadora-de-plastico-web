@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Plástico</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Calculadora de Plástico</h1>
+
+        <div class="input-group">
+            <h2>Características del plástico</h2>
+            <div class="form-row">
+                <label for="galga">Espesor (galgas):</label>
+                <input type="number" id="galga" step="0.01">
+            </div>
+            <div class="form-row">
+                <label for="ancho">Ancho (m):</label>
+                <input type="number" id="ancho" step="0.01">
+            </div>
+            <div class="form-row">
+                <label for="kg_por_rollo">Peso por rollo (kg):</label>
+                <input type="number" id="kg_por_rollo" step="0.01">
+            </div>
+        </div>
+
+        <div class="tab-buttons">
+            <button class="active" data-tab="tab-metros">Metros → Kilogramos</button>
+            <button data-tab="tab-kg">Kilogramos → Metros</button>
+            <button data-tab="tab-terreno">Cálculo por Superficie</button>
+        </div>
+        
+        <div class="tabs">
+            <div class="tab" id="tab-metros">
+                <h2>Convertir metros a kilogramos</h2>
+                <div class="form-row">
+                    <label for="metros_longitud">Longitud de plástico (m):</label>
+                    <input type="number" id="metros_longitud" step="0.01">
+                </div>
+                <div class="form-row">
+                    <label>Peso de plástico (kg):</label>
+                    <input type="text" id="resultado_kg" readonly>
+                </div>
+                <div class="form-row">
+                    <label>Rollos necesarios:</label>
+                    <input type="text" id="resultado_rollos" readonly>
+                </div>
+                <div class="form-row">
+                    <label>Peso redondeado (kg):</label>
+                    <input type="text" id="resultado_peso_redondeado" readonly>
+                </div>
+            </div>
+
+            <div class="tab" id="tab-kg">
+                <h2>Convertir kilogramos a metros</h2>
+                <div class="form-row">
+                    <label for="kg">Peso de plástico (kg):</label>
+                    <input type="number" id="kg" step="0.01">
+                </div>
+                <div class="form-row">
+                    <label>Longitud de plástico (m):</label>
+                    <input type="text" id="resultado_metros" readonly>
+                </div>
+            </div>
+
+            <div class="tab" id="tab-terreno">
+                <h2>Calcular por superficie del terreno</h2>
+                <div class="form-row">
+                    <label for="superficie">Superficie:</label>
+                    <input type="number" id="superficie" step="0.01">
+                    <select id="unidad_superficie">
+                        <option value="m2">m²</option>
+                        <option value="taullas">taullas</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label for="corte">Corte (m):</label>
+                    <input type="number" id="corte" step="0.01">
+                </div>
+                <div class="form-row">
+                    <label>Longitud de plástico (m):</label>
+                    <input type="text" id="resultado_metros_desde_terreno" readonly>
+                </div>
+                <div class="form-row">
+                    <label>Area de plástico (m²):</label>
+                    <input type="text" id="resultado_metros_cuadrados_desde_terreno" readonly>
+                </div>
+                <div class="form-row">
+                    <label>Peso de plástico (kg):</label>
+                    <input type="text" id="resultado_kg_desde_terreno" readonly>
+                </div>
+                <div class="form-row">
+                    <label>Rollos necesarios:</label>
+                    <input type="text" id="resultado_rollos_desde_terreno" readonly>
+                </div>
+                <div class="form-row">
+                    <label>Peso redondeado (kg):</label>
+                    <input type="text" id="resultado_peso_redondeado_desde_terreno" readonly>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
