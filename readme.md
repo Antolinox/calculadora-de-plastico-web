@@ -10,14 +10,14 @@ La **Calculadora de Plástico** es una aplicación web sencilla y práctica, dis
 ---
 ## Características principales
 
-### 1. Conversión de Metros a Kilogramos
+### 1. Conversión de metros a kilogramos
 - Introduce la **longitud de plástico en metros** y obtén el **peso en kilogramos**.
 - Calcula automáticamente el **número de rollos necesarios** y el **peso redondeado** según el peso por rollo.
 
-### 2. Conversión de Kilogramos a Metros
+### 2. Conversión de kilogramos a metros
 - Introduce el **peso de plástico en kilogramos** y obtén la **longitud en metros**.
 
-### 3. Cálculo por Superficie del Terreno
+### 3. Cálculo por superficie del terreno
 - Introduce la **superficie** (en m² o taullas) y el **corte en metros**.
 - Obtén la **longitud de plástico necesaria**, el **área de plástico en m²**, el **peso en kilogramos**, el **número de rollos necesarios** y el **peso redondeado**.
 
@@ -33,6 +33,3 @@ La **Calculadora de Plástico** es una aplicación web sencilla y práctica, dis
 
 ### Formato de número
   - Los resultados se muestran con 2 decimales si son números no enteros.
-
----
-**¡Gracias por usar la Calculadora de Plástico!**
