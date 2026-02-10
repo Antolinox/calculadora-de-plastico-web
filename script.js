@@ -1,6 +1,8 @@
 const DENSIDAD = 1; // Expresada en g/cm3 (De momento, siempre será esa, pero en un futuro podría poder cambiarse en configuración avanzada)
 const TAULLA_A_M2 = 1118; // 1 taulla murciana = 1118 m2
 
+const MENSAJE_PESO_ROLLO_NO_INDICADO = 'No se ha indicado el peso del rollo'
+
 // Características del plástico
 const galgaInput = document.getElementById('galga');
 const anchoInput = document.getElementById('ancho');
@@ -76,8 +78,8 @@ function calcular() {
             const pesoRedondeado = numeroRollos * kgPorRollo;
             resultadoPesoRedondeadoInput.value = formatearNumero(pesoRedondeado);
         } else {
-            resultadoRollosInput.value = 'No se ha indicado el peso del rollo';
-            resultadoPesoRedondeadoInput.value = 'No se ha indicado el peso del rollo';
+            resultadoRollosInput.value = MENSAJE_PESO_ROLLO_NO_INDICADO;
+            resultadoPesoRedondeadoInput.value = MENSAJE_PESO_ROLLO_NO_INDICADO;
         }}
 
     // Pestaña kg a metros
@@ -121,8 +123,8 @@ function calcular() {
             const pesoRedondeadoDesdeTerreno = numeroRollosDesdeTerreno * kgPorRollo;
             resultadoPesoRedondeadoDesdeTerrenoInput.value = formatearNumero(pesoRedondeadoDesdeTerreno);
         } else {
-            resultadoRollosDesdeTerrenoInput.value = 'No se ha indicado el peso del rollo';
-            resultadoPesoRedondeadoDesdeTerrenoInput.value = 'No se ha indicado el peso del rollo';
+            resultadoRollosDesdeTerrenoInput.value = MENSAJE_PESO_ROLLO_NO_INDICADO;
+            resultadoPesoRedondeadoDesdeTerrenoInput.value = MENSAJE_PESO_ROLLO_NO_INDICADO;
         }
     }
 }
