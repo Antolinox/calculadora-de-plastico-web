@@ -68,9 +68,7 @@ function calcular() {
 
     if (metrosLongitud <= 0 ) {
         // Si los datos no son válidos, limpiar resultados de esa pestaña
-        resultadoKgInput.value = "";
-        resultadoRollosInput.value = "";
-        resultadoPesoRedondeadoInput.value = "";
+        limpiarResultadosPestañaMetrosAKg();
     } else { // Si los datos son válidos, se sigue adelante.
         if (kgPorRollo && kgPorRollo > 0) {
             const numeroRollos = Math.ceil(kgPlastico / kgPorRollo);
@@ -86,7 +84,7 @@ function calcular() {
     const kgPlasticoEntrada = parseFloat(kgInput.value) || 0;
     if (kgPlasticoEntrada <= 0 ) {
         // Si los datos no son válidos, limpiar resultados de esa pestaña
-        resultadoMetrosInput.value = "";
+        limpiarResultadosPestañaKgAMetros();
     } else {
         const metrosPlasticoResultado = (kgPlasticoEntrada * 1000) / densidadLineal;
         resultadoMetrosInput.value = formatearNumero(metrosPlasticoResultado);
@@ -103,11 +101,7 @@ function calcular() {
     }
 
     if (superficie <= 0 || corte <= 0) {
-        resultadoMetrosDesdeTerrenoInput.value = "";
-        resultadoMetrosCuadradosDesdeTerrenoInput.value = "";
-        resultadoKgDesdeTerrenoInput.value = "";
-        resultadoRollosDesdeTerrenoInput.value = "";
-        resultadoPesoRedondeadoDesdeTerrenoInput.value = "";
+        limpiarResultadosPestañaSuperficie();
     } else {
         const metrosLongitudDesdeTerreno = superficieEnM2 / corte;
         const metrosCuadradosDesdeTerreno = metrosLongitudDesdeTerreno * ancho;
@@ -130,10 +124,22 @@ function calcular() {
 }
 
 function limpiarResultados() {
+    limpiarResultadosPestañaMetrosAKg();
+    limpiarResultadosPestañaKgAMetros();
+    limpiarResultadosPestañaSuperficie();
+}
+
+function limpiarResultadosPestañaMetrosAKg() {
     resultadoKgInput.value = "";
     resultadoRollosInput.value = "";
     resultadoPesoRedondeadoInput.value = "";
+}
+
+function limpiarResultadosPestañaKgAMetros() {
     resultadoMetrosInput.value = "";
+}
+
+function limpiarResultadosPestañaSuperficie() {
     resultadoMetrosDesdeTerrenoInput.value = "";
     resultadoMetrosCuadradosDesdeTerrenoInput.value = "";
     resultadoKgDesdeTerrenoInput.value = "";
