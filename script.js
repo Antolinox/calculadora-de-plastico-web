@@ -3,6 +3,9 @@ const TAULLA_A_M2 = 1118; // 1 taulla murciana = 1118 m2
 
 const MENSAJE_PESO_ROLLO_NO_INDICADO = 'No se ha indicado el peso del rollo'
 
+// Botón para limpiar todos los campos
+const limpiarTodoBtn = document.getElementById('limpiar-todo');
+
 // Características del plástico
 const galgaInput = document.getElementById('galga');
 const anchoInput = document.getElementById('ancho');
@@ -194,3 +197,26 @@ window.addEventListener('click', function(event) {
         modal.style.display = 'none';
     }
 });
+
+// Lista de todos los inputs que se pueden limpiar
+const inputsParaLimpiar = [
+    'galga', 'ancho', 'kg_por_rollo',
+    'metros_longitud', 'resultado_kg', 'resultado_rollos', 'resultado_peso_redondeado',
+    'kg', 'resultado_metros',
+    'superficie', 'corte', 'resultado_metros_desde_terreno',
+    'resultado_metros_cuadrados_desde_terreno', 'resultado_kg_desde_terreno',
+    'resultado_rollos_desde_terreno', 'resultado_peso_redondeado_desde_terreno'
+];
+
+// Función para limpiar todos los campos
+function limpiarCampos() {
+    inputsParaLimpiar.forEach(id => {
+        const input = document.getElementById(id);
+        if (input) {
+            input.value = '';
+        }
+    });
+}
+
+// Evento para limpiar al hacer clic en el botón
+limpiarTodoBtn.addEventListener('click', limpiarCampos);
