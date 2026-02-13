@@ -24,6 +24,9 @@
                 <label for="kg_por_rollo">Peso por rollo (kg):</label>
                 <input type="number" id="kg_por_rollo" step="0.01">
             </div>
+            <div class="densidad-button-container">
+                <button id="toggle-densidad" class="toggle-densidad">⚙️ 1 g/cm³</button>
+            </div>
         </div>
 
         <div class="tab-buttons">
@@ -99,6 +102,25 @@
                     <label>Peso redondeado (kg):</label>
                     <input type="text" id="resultado_peso_redondeado_desde_terreno" readonly>
                 </div>
+            </div>
+        </div>
+    <div id="densidad-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Modificar densidad del plástico</h3>
+            </div>
+            <div class="modal-body">
+                <div class="form-row-modal">
+                    <label for="densidad-modal">Densidad (g/cm³):</label>
+                    <input type="number" id="densidad-imput" step="0.01" value="1" class="input-densidad-modal">
+                </div>
+                <p class="advertencia-modal">
+                    ⚠️ No modificar a menos que esté seguro.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button id="cancelar-densidad" class="cancelar-btn">Cancelar</button>
+                <button id="aplicar-densidad" class="aplicar-btn">Aplicar</button>
             </div>
         </div>
     </div>

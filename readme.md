@@ -26,7 +26,8 @@ La **Calculadora de Plástico** es una aplicación web sencilla y práctica, dis
 ## Detalles técnicos
 
 ### Densidad del plástico
-- Actualmente fija en `1 g/cm³`. Es posible que en futuras versiones se permita modificar este valor.
+- **Valor por defecto:** `1 g/cm³`.
+- **Personalizable:** Es posible modificar la densidad desde la interfaz haciendo clic en el botón ⚙️.
 
 ### Unidades tradicionales
 - Permite el uso de la taulla murciana, equivalente a 1118 m².

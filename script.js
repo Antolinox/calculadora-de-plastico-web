@@ -1,4 +1,4 @@
-const DENSIDAD = 1; // Expresada en g/cm3 (De momento, siempre será esa, pero en un futuro podría poder cambiarse en configuración avanzada)
+let DENSIDAD = 1; // Expresada en g/cm3
 const TAULLA_A_M2 = 1118; // 1 taulla murciana = 1118 m2
 
 const MENSAJE_PESO_ROLLO_NO_INDICADO = 'No se ha indicado el peso del rollo'
@@ -7,6 +7,13 @@ const MENSAJE_PESO_ROLLO_NO_INDICADO = 'No se ha indicado el peso del rollo'
 const galgaInput = document.getElementById('galga');
 const anchoInput = document.getElementById('ancho');
 const kgPorRolloInput = document.getElementById('kg_por_rollo');
+
+// --- Elementos de la modal de densidad ---
+const toggleButton = document.getElementById('toggle-densidad');
+const modal = document.getElementById('densidad-modal');
+const densidadInput = document.getElementById('densidad-imput');
+const cancelarBtn = document.getElementById('cancelar-densidad');
+const aplicarBtn = document.getElementById('aplicar-densidad');
 
 // Pestaña metros a kg
 const metrosLongitudInput = document.getElementById('metros_longitud');
@@ -162,3 +169,28 @@ function formatearNumero(numero) {
 
 // Mostrar la primera pestaña por defecto
 document.getElementById('tab-metros').classList.add('active');
+
+// Abrir ventana modal al hacer clic en el botón de densidad
+toggleButton.addEventListener('click', function() {
+    modal.style.display = 'block';
+});
+
+// Cerrar ventana modal al hacer clic en Cancelar
+    cancelarBtn.addEventListener('click', function() {
+    modal.style.display = 'none';
+});
+
+// Aplicar nueva densidad al hacer clic en Aplicar
+aplicarBtn.addEventListener('click', function() {
+    DENSIDAD = parseFloat(densidadInput.value);
+    toggleButton.textContent = `⚙️ ${densidadInput.value} g/cm³`;
+    modal.style.display = 'none';
+    calcular();
+});
+
+// Cerrar modal al hacer clic fuera de ella
+window.addEventListener('click', function(event) {
+    if (event.target === modal) {
+        modal.style.display = 'none';
+    }
+});
