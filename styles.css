@@ -41,6 +41,34 @@ h1 {
     transition: background 0.3s;
 }
 
+.descargar-container {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.descargar-btn {
+    padding: 5px 8px;
+    background: transparent;
+    color: #7f8c8d;
+    border: 1px solid #dfe6e9;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 11px;
+    margin: 0;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+}
+
+.descargar-btn:hover {
+    background: #f4f4f9;
+    color: #2c3e50;
+    border-color: #bdc3c7;
+}
+
 .limpiar-btn:hover {
     background: #d6dbdf;
 }

@@ -42,6 +42,54 @@ const resultadoPesoRedondeadoDesdeTerrenoInput = document.getElementById('result
 const tabButtons = document.querySelectorAll('.tab-buttons button');
 const tabs = document.querySelectorAll('.tab');
 
+// Botón para descargar en PDF un informe del cálculo
+const descargarPdfBtn = document.getElementById('descargar-pdf');
+
+// Función para generar el PDF
+descargarPdfBtn.addEventListener('click', function() {
+    // Obtener la pestaña activa
+    const tabActiva = document.querySelector('.tab.active').id;
+
+    // Verificar si hay resultados para mostrar
+    let hayResultados = false;
+
+    if (tabActiva === 'tab-metros') {
+        hayResultados = !!resultadoKgInput.value;
+    }
+    else if (tabActiva === 'tab-kg') {
+        hayResultados = !!resultadoMetrosInput.value;
+    }
+    else if (tabActiva === 'tab-terreno') {
+        hayResultados = !!resultadoMetrosDesdeTerrenoInput.value;
+    }
+
+    if (!hayResultados) {
+        alert('No hay resultados para mostrar.');
+        return;
+    }
+    generarPDF(
+        galgaInput,
+        anchoInput,
+        kgPorRolloInput,
+        metrosLongitudInput,
+        kgInput,
+        superficieInput,
+        corteInput,
+        unidadSuperficieSelect,
+        resultadoKgInput,
+        resultadoRollosInput,
+        resultadoPesoRedondeadoInput,
+        resultadoMetrosInput,
+        resultadoMetrosDesdeTerrenoInput,
+        resultadoMetrosCuadradosDesdeTerrenoInput,
+        resultadoKgDesdeTerrenoInput,
+        resultadoRollosDesdeTerrenoInput,
+        resultadoPesoRedondeadoDesdeTerrenoInput,
+        DENSIDAD,
+        MENSAJE_PESO_ROLLO_NO_INDICADO
+    );
+});
+
 // Función para cambiar de pestaña
 tabButtons.forEach(button => {
     button.addEventListener('click', () => {
