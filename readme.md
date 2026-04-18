@@ -18,7 +18,7 @@ La **Calculadora de Plástico** es una aplicación web sencilla y práctica, dis
 - Introduce el **peso de plástico en kilogramos** y obtén la **longitud en metros**.
 
 ### 3. Cálculo por superficie del terreno
-- Introduce la **superficie** (en m² o taullas) y el **corte en metros**.
+- Introduce la **superficie** (en m², hectáreas o taullas) y el **corte en metros**.
 - Obtén la **longitud de plástico necesaria**, el **área de plástico en m²**, el **peso en kilogramos**, el **número de rollos necesarios** y el **peso redondeado**.
 
 ---

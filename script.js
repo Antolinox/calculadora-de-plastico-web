@@ -156,6 +156,8 @@ function calcular() {
     let superficieEnM2 = superficie;
     if (unidadSuperficie === 'taullas') {
         superficieEnM2 *= TAULLA_A_M2;
+    } else if (unidadSuperficie === 'hectareas') {
+        superficieEnM2 *= 10000;
     }
 
     if (superficie <= 0 || corte <= 0) {
