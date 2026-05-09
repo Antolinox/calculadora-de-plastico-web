@@ -166,7 +166,7 @@ function generarPDF(
     // Pie de página
     doc.setFontSize(10);
     doc.setTextColor(150, 150, 150);
-    doc.text('Calculadora de Plástico · antolinos.codeberg.page', 105, 280, { align: 'center' });
+    doc.text('Calculadora de Plástico · calculadora.antolinos.eu', 105, 280, { align: 'center' });
 
     // Guardar el PDF
     doc.save(`Informe_Plastico_${dia}${mes}${anio}.pdf`);
